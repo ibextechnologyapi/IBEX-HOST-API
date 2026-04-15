@@ -1,0 +1,14 @@
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="<sk-5edfa1c8bcf24da5b16fa28a1b6e6762>",
+    base_url="https://api.deepseek.com",
+)
+
+response = client.completions.create(
+    model="deepseek-chat",
+    prompt="def fib(a):",
+    suffix="    return fib(a-1) + fib(a-2)",
+    max_tokens=128
+)
+print(response.choices[0].text)
